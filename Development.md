@@ -167,8 +167,6 @@ Source code documentation is available and can be built using Doxygen. This sect
 
 **ApiXidi** implements an internal API currently used for communication between the HookModule and WinMM forms of Xidi to ensure proper functioning of the latter when system-supplied WinMM joystick functions are hooked.
 
-**Configuration** provides the functionality needed to parse and apply configuration files. Supported values and section names are defined statically using STL `unordered_map` containers. Each value is associated with a function to be invoked when the particular configuration value is applied from a configuration file. These functions return success or failure depending on the semantic validity of the value that is specified. The main control flow for the process of reading a configuration file is contained in the method `ParseAndApplyConfigurationFile`.
-
 **ControllerIdentification** provides helpers for identifying and enumerating XInput and non-XInput controllers. This class is used primarily during the controller enumeration process. Xidi statically defines its own GUIDs for identifying Xidi virtual controllers in a manner compatible with the DirectInput API specification. The `EnumerateXInputControllers` methods perform a DirectInput-style enumeration of the Xidi virtual controllers to the application and return whatever status code the application's callback function supplies. Other methods are available for manipulating GUIDs that represent Xidi virtual controllers.
 
 **DataFormat** is a helper class for manipulating data packets in the format specified by a DirectInput application. A key concept of DirectInput is that applications are allowed to tell the system how they expect controller data to be formatted in memory. Accordingly, the functionality offered by objects of this class is related to translating between Xidi's internal data format for virtual controllers and an application's requested DirectInput data format. Instances of this class are created via a factory method that parses an application's data format specification, which an application provides when it invokes the `IDirectInputDevice::SetDataFormat` method.
@@ -185,13 +183,9 @@ Source code documentation is available and can be built using Doxygen. This sect
 
 **ForceFeedbackParameters** defines data structures and objects that pertain to the parameters associated with force feedback effects. The largest implementation in this module is the direction vector, which is what Xidi uses to project a force of given magnitude along whatever axes, and in whatever direction, the application requested in the force feedback effect parameters.
 
-**Globals** holds miscellaneous global values and provides methods for accessing them. Examples include the specified import library paths from the configuration file and the internal system-defined instance handle used to refer specifically to the Xidi library.
-
 **ImportApiDirectInput** and **ImportApiWinMM** hold the addresses of all functions imported from either the system-supplied or user-overridden DirectInput and WinMM libraries. Other classes may call methods defined by these classes to invoke imported functions. The import tables are lazily initialized on first access. If an imported function is called that was missing from the originally-loaded library, these classes intentionally cause the program to crash by invoking a function using a `NULL` pointer. If logging is enabled, a message is logged indicating the problematic function.
 
 **Keyboard** tracks virtual keyboard state as reported by any `KeyboardMapper` objects that may exist. It maintains state information for each key on the virtual keyboard and periodically submits keyboard events to the system using the `SendInput` Windows API function.
-
-**Log** implements all functionality related to logging. It accepts configuration settings regarding the minimum required severity, determines which log messages to output and which to ignore, creates the log file when needed, flushes it on program termination, and handles all output to it. Various ways of generating log messages are also implemented, including specifying a string directly or loading a string from a resource embedded in the binary. String generation is separated from file output because in the future it may be desirable to support logging to somewhere other than a file, such as to a graphical interface via inter-process communciation.
 
 **Mapper** contains the declaration and implementation of top-level mapper objects.
 
