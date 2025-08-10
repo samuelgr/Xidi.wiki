@@ -31,11 +31,6 @@ SaturationPercentTriggerRT          = 100
 Enabled                             = no
 Level                               = 1
 
-[Import]
-dinput.dll                          = C:\Windows\system32\dinput.dll
-dinput8.dll                         = C:\Windows\system32\dinput8.dll
-winmm.dll                           = C:\Windows\system32\winmm.dll
-
 [CustomMapper]
 ; This section does not exist by default.
 
@@ -81,23 +76,6 @@ Any log files Xidi produces are placed on the current user's desktop and are nam
 - **Enabled** specifies whether or not Xidi should produce a log during game execution. Supported values are `yes` and `no`.
 
 - **Level** specifies the verbosity of logging. Supported values range from 1 (show only errors that will affect behavior) to 4 (show detailed debugging logs).
-
-
-## Import
-
-**It is not common for there to be a need to modify the settings in this section.**
-
-This section provides advanced functionality unlikely to be needed by most users. Unless there is a specific need for this feature, its use should be avoided.
-
-The settings in this section override Xidi's default import library paths. Xidi relies on functions provided by the system-supplied version of each library it emulates (`dinput.dll`, `dinput8.dll`, or `winmm.dll`), so by default it loads the system-supplied version. The example above shows a hard-coded default path, but in reality Xidi determines the system path dynamically.
-
-In some situations, it may be desirable for Xidi to use functions provided by a different library file instead. If this is the case, then values in this section should be specified. Paths can be relative to the directory containing the executable file or absolute.
-
-- **dinput.dll** specifies the path of the DLL file that Xidi should load instead of the system-supplied `dinput.dll` file.
-
-- **dinput8.dll** specifies the path of the DLL file that Xidi should load instead of the system-supplied `dinput8.dll` file.
-
-- **winmm.dll** specifies the path of the DLL file that Xidi should load instead of the system-supplied `winmm.dll` file.
 
 
 ## CustomMapper
