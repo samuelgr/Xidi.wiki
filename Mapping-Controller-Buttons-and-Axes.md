@@ -317,10 +317,10 @@ A mouse axis element mapper links an XInput controller element to mouse movement
 
 MouseAxis requires a parameter specifying the mouse motion axis to which to link. Supported axis names are `X`, `Y`, `WheelHorizontal`, `WheelVertical`; the first two correspond to physical mouse movement, and the second two correspond to rotation of the scroll wheel that is present on some mouse hardware. A second optional parameter is additionally allowed to specify the axis direction, either `+` or `-` (alternative values `Positive` and `Negative` are also accepted).
 
-As an example, the below configuration links the right stick and the d-pad to mouse cursor movement.
+As an example, the below configuration links the right stick and the d-pad to mouse cursor movement and both triggers to mouse wheel movement in the vertical direction.
 
 ```ini
-[CustomMapper:MouseAxisExample]
+[CustomMapper:MouseAxisAndWheelExample]
 
 ; This example is not complete.
 ; It only defines element mappers for a small subset of controller elements.
@@ -334,6 +334,11 @@ DpadUp              = MouseAxis(Y, -)
 DpadDown            = MouseAxis(Y, +)
 DpadLeft            = MouseAxis(X, -)
 DpadRight           = MouseAxis(X, +)
+
+; Triggers map to movement of the mouse wheel in the vertical direction.
+; The right trigger scrolls up, and the left trigger scrolls down.
+TriggerRT           = MouseAxis(WheelVertical, -)
+TriggerLT           = MouseAxis(WheelVertical, +)
 ```
 
 
