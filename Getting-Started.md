@@ -14,7 +14,7 @@ This page acts as a "quick start" guide for getting Xidi set up and running.
 
 1. Install one of the [forms of Xidi](#forms-of-xidi) into the same directory as the game executable.
 
-1. Optionally supply [configuration settings](https://github.com/samuelgr/Xidi/wiki/Configuration) to Xidi.
+1. Optionally supply [[configuration settings | Configuration]] to Xidi.
 
 1. Run the application.
 

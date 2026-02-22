@@ -37,7 +37,7 @@ Behind the scenes, the PhysicalController module spawns a background thread that
 
 ### Translating to Virtual Controller State
 
-Translation from physical controller state to virtual controller state is governed entirely by mapper objects. One such instance exists for each of the [built-in mapper types](https://github.com/samuelgr/Xidi#built-in-mappers), and more instances can be created at run-time as [custom mappers](https://github.com/samuelgr/Xidi#custom-mappers). Internally each mapper object contains a set of *element mapper* objects, one for each XInput controller element. The subsections that follow describe how this process works.
+Translation from physical controller state to virtual controller state is governed entirely by mapper objects. One such instance exists for each of the [[built-in mapper types | Mapping Controller Buttons and Axes#built-in-mappers]], and more instances can be created at run-time as [[custom mappers | Mapping Controller Buttons and Axes#custom-mappers]]. Internally each mapper object contains a set of *element mapper* objects, one for each XInput controller element. The subsections that follow describe how this process works.
 
 
 #### Element Mappers

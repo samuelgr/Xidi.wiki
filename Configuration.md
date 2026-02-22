@@ -43,7 +43,7 @@ Level                               = 1
 
 This section controls the mapping scheme Xidi uses when mapping between XInput and DirectInput controller elements.
 
-- **Type** specifies the [type of mapper](https://github.com/samuelgr/Xidi/wiki/Mapping-Controller-Buttons-and-Axes) that Xidi should for all controllers by default. Supported values are the names of any mapper, [built-in](https://github.com/samuelgr/Xidi/wiki/Mapping-Controller-Buttons-and-Axes#built-in-mappers) or [custom](https://github.com/samuelgr/Xidi/wiki/Mapping-Controller-Buttons-and-Axes#custom-mappers).
+- **Type** specifies the [[type of mapper | Mapping Controller Buttons and Axes]] that Xidi should for all controllers by default. Supported values are the names of any mapper, [[built-in | Mapping Controller Buttons and Axes#built-in-mappers]] or [[custom | Mapping Controller Buttons and Axes#custom-mappers]].
 - **Type.1** specifies the type of mapper that Xidi should use for controller 1, overriding the default.
 - **Type.2** specifies the type of mapper that Xidi should use for controller 2, overriding the default.
 - **Type.3** specifies the type of mapper that Xidi should use for controller 3, overriding the default.
@@ -80,7 +80,7 @@ Any log files Xidi produces are placed on the current user's desktop and are nam
 
 ## CustomMapper
 
-This section is used to define a custom mapper type that specifies how Xidi should translate XInput controller elements to virtual controller elements and keyboard keys. See [Custom Mappers](https://github.com/samuelgr/Xidi/wiki/Mapping-Controller-Buttons-and-Axes#custom-mappers) for more information.
+This section is used to define a custom mapper type that specifies how Xidi should translate XInput controller elements to virtual controller elements and keyboard keys. See [[Custom Mappers | Mapping Controller Buttons and Axes#custom-mappers]] for more information.
 
 
 ## Workarounds
