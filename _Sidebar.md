@@ -25,6 +25,12 @@
     - [[MagnitudeProjection | Mapping Controller Buttons and Axes#magnitudeprojection]]
     - [[SingleAxis | Mapping Controller Buttons and Axes#singleaxis]]
 
+#### [[Developing Xidi Plugins]]
+
+- [[Physical Controller Backend | Physical-Controller-Backend-Plugin]]
+  - [[IPhysicalControllerBackend | Physical-Controller-Backend-Plugin#iphysicalcontrollerbackend]]
+  - [[Other Types | Physical-Controller-Backend-Plugin#types]]
+
 #### [[Internals]]
 
 - [[Building Xidi | Internals#building-xidi]]
