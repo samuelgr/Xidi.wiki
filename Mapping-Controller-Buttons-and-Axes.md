@@ -180,6 +180,8 @@ Xidi provides several different types of element mappers, each of which implemen
 
 #### Axis and DigitalAxis
 
+*Available in Xidi v3.0.0 and later.*
+
 Both types of element mapper link an XInput controller element to a virtual controller axis. The difference between them is that Axis produces analog output whereas DigitalAxis maps all input to a digital output. In other words, any representable analog value can be produced by Axis, whereas DigitalAxis will produce either extreme negative, neutral, or extreme positive. This only manifests in different behavior if the element mapper is linked to an analog input source, such as a stick or a trigger.
 
 Axis and DigitalAxis both require a parameter specifying the virtual controller axis to which to link. Supported axis names are `X`, `Y`, `Z`, `RotX`, `RotY`, and `RotZ`. A second optional parameter is additionally allowed to specify the axis direction, either `+` or `-` (alternative values `Positive` and `Negative` are also accepted).
@@ -229,10 +231,14 @@ TriggerRT           = Axis(Z, -)
 
 #### Button
 
+*Available in Xidi v3.0.0 and later.*
+
 A Button element mapper links an XInput controller element to a virtual controller button. It requires a single parameter specifying the button number, from 1 to 16.
 
 
 #### Compound
+
+*Available in Xidi v3.1.0 and later.*
 
 A Compound element mapper forwards input to multiple element mappers, up to a maximum of 8. It requires one or more parameters each specifying an element mapper.
 
@@ -251,6 +257,8 @@ ButtonStart         = Compound( Button(10), Keyboard(Enter) )
 
 
 #### Invert
+
+*Available in Xidi v3.1.0 and later.*
 
 An Invert element mapper inverts whatever input it receives from its associated XInput controller element and then forwards the result to another element mapper. It requires a single parameter specifying an element mapper.
 
@@ -272,6 +280,8 @@ Inversion also works on triggers and buttons. Triggers follow the same basic inv
 
 
 #### Keyboard
+
+*Available in Xidi v3.0.0 and later.*
 
 A keyboard element mapper links an XInput controller element to a key on the keyboard. As a result, it is not linked to any virtual controller element.
 
@@ -313,6 +323,8 @@ ButtonBack          = Keyboard(Esc)
 
 #### MouseAxis
 
+*Available in Xidi v4.1.0 and later.*
+
 A mouse axis element mapper links an XInput controller element to mouse movement along one of the possible mouse axes. It otherwise behaves very similarly to an axis mapper.
 
 MouseAxis requires a parameter specifying the mouse motion axis to which to link. Supported axis names are `X`, `Y`, `WheelHorizontal`, `WheelVertical`; the first two correspond to physical mouse movement, and the second two correspond to rotation of the scroll wheel that is present on some mouse hardware. A second optional parameter is additionally allowed to specify the axis direction, either `+` or `-` (alternative values `Positive` and `Negative` are also accepted).
@@ -344,6 +356,8 @@ TriggerLT           = MouseAxis(WheelVertical, +)
 
 #### MouseButton
 
+*Available in Xidi v4.1.0 and later.*
+
 A mouse button element mapper links an XInput controller element to a mouse button. It behaves very similarly to a keyboard element mapper except it acts on a mouse button rather than on a keyboard key.
 
 Element mappers of this type require a single parameter identifying the associated mouse button. There are five possible mouse buttons for which standard identifiers exist: `Left`, `Middle`, `Right`, `X1`, and `X2`. The X1 and X2 mouse buttons commonly appear on mouse hardware as "back" and "forward" buttons respectively and tend to be used for those navigation purposes in various places on Windows machines, including in internet browsers and in File Explorer.
@@ -364,12 +378,36 @@ ButtonRB            = MouseButton(X2)
 ```
 
 
+#### MouseSpeedModifier
+
+*Available in Xidi v5.0.0 and later.*
+
+A mouse speed modifier element mapper links an XInput controller element to a change in mouse movement speed.
+
+Element mappers of this type only affect mouse movement produced by other element mappers of the [MouseAxis](#mouseaxis) type. If multiple are active at the same time, Xidi provides no guarantees as to which is active. For this reason, it is recommended that mappers either define only a single element of this type or use the same scaling factor for all element mappers of this type.
+
+For example, the below configuration links the A button to a mouse speed modification of 50%.
+
+```ini
+[CustomMapper:MouseSpeedModifierExample]
+
+; This example is not complete.
+; It only defines element mappers for a small subset of controller elements.
+
+ButtonA             = MouseSpeedModifier(50)
+```
+
+
 #### Pov
+
+*Available in Xidi v3.0.0 and later.*
 
 A POV element mapper links an XInput controller element to the POV hat on a virtual controller. A single parameter is required specifying the associated POV hat direction: `Up`, `Down`, `Left`, or `Right`.
 
 
 #### Null
+
+*Available in Xidi v3.0.0 and later.*
 
 A Null element mapper does nothing whatsoever and causes an XInput controller element to be ignored. No parameters are accepted.
 
@@ -383,6 +421,8 @@ ButtonA             = Null
 
 
 #### Split
+
+*Available in Xidi v3.0.0 and later.*
 
 A Split element mapper requires two parameters, each of which is another element mapper. The first parameter is its "positive" element mapper and the second is its "negative" element mapper. If the assigned XInput controller element reports positive input (i.e. stick position is positive, button is pressed, or trigger is greater than the mid-point value) then the positive element mapper is asked to process the input, otherwise the negative element mapper is asked to do so. It is valid to specify "Null" as a parameter, with the outcome being that the corresponding input (positive or negative) is simply ignored.
 
@@ -482,6 +522,8 @@ Various modes are supported for each force feedback actuator. These are describe
 
 #### Disabled
 
+*Available in Xidi v4.0.0 and later.*
+
 A Disabled force feedback actuator does not produce any vibration effects whatsoever. This is primarily useful for removing a force feedback actuator from templates. For example, if the template is "StandardGamepad" and the goal is to cause the left motor to be turned off, then the below will work.
 
 ```ini
@@ -493,10 +535,14 @@ ForceFeedback.LeftMotor     = Disabled
 
 #### MagnitudeProjection
 
+*Available in Xidi v4.0.0 and later.*
+
 A MagnitudeProjection force feedback actuator computes the magnitude of the force feedback effect along a two-axis plane and uses the result as the rumble strength. Two parameters are required, each identifying an axis. This is the default mode for the left and right motors, using the X and Y axes together to obtain the rumble strength, as shown in the default settings example.
 
 
 #### SingleAxis
+
+*Available in Xidi v4.0.0 and later.*
 
 A SingleAxis force feedback actuator directly obtains its rumble strength from a single force feedback axis. A direction can optionally be specified so that either positive or negative axis values are filtered out. Using a bidirectional SingleAxis force feedback actuator causes the absolute value of the effect strength along that axis to be mapped to the rumble strength.
 

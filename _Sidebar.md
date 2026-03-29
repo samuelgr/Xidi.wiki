@@ -17,6 +17,7 @@
     - [[Keyboard | Mapping Controller Buttons and Axes#keyboard]]
     - [[MouseAxis | Mapping Controller Buttons and Axes#mouseaxis]]
     - [[MouseButton | Mapping Controller Buttons and Axes#mousebutton]]
+    - [[MouseSpeedModifier | Mapping Controller Buttons and Axes#mousespeedmodifier]]
     - [[Pov | Mapping Controller Buttons and Axes#pov]]
     - [[Null | Mapping Controller Buttons and Axes#null]]
     - [[Split | Mapping Controller Buttons and Axes#split]]
