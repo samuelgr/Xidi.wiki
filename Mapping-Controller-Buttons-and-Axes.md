@@ -297,7 +297,7 @@ In general, the easiest way of identifying a keyboard key is by symbolic name. T
 
 - `Up`, `Down`, `Left`, and `Right` to identify arrow keys.
   - Alternative names are `UpArrow`, `DownArrow`, `LeftArrow`, and `RightArrow` respectively.
-- `Insert`, `Delete`, `Home`, `End`, `PgUp`, and `PgDown` to identify the cluster of special keys that sits atop the arrow keys.
+- `Insert`, `Delete`, `Home`, `End`, `PgUp`, and `PgDn` to identify the cluster of special keys that sits atop the arrow keys.
 - `F1` to `F15` to identify the function keys.
 - `Numpad0` to `Numpad9`, `NumpadEquals`, `NumpadSlash`, `NumpadStar`, `NumpadMinus`, `NumpadPlus`, `NumpadPeriod`, and `NumpadEnter` to identify keys on the number pad.
 - `LShift`, `RShift`, `LControl`, `RControl`, `LAlt`, `RAlt`, `LWin`, `RWin`, `Apps`, `Esc`, `Enter`, `Space`, `Backspace`, `Tab`, `NumLock`, `CapsLock`, and `ScrollLock` to identify the corresponding special keyboard keys.
